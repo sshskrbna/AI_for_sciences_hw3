@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Запуск сервера MCP «tarax-tools» интерпретатором из окружения учебного агента.
+# Лежит в bin/ агента рядом с ai4science-mcp и запускает src/ssc_cv_check_mcp.py.
+# Входные данные инструмента остаются в проекте ДЗ 3: путь передаётся через TARAX_DATA_DIR.
+SELF="${BASH_SOURCE[0]}"
+while [ -L "$SELF" ]; do
+    TARGET="$(readlink "$SELF")"
+    [[ "$TARGET" = /* ]] || TARGET="$(dirname "$SELF")/$TARGET"
+    SELF="$TARGET"
+done
+REPO="$(cd "$(dirname "$SELF")/.." && pwd)"
+PY="$REPO/.venv/bin/python"
+[ -x "$PY" ] || PY="$(command -v python3 || command -v python)"
+export TARAX_DATA_DIR="${TARAX_DATA_DIR:-/Users/alexandraskryabina/Desktop/YSDA/ai_ag/YSDA_AI_for_sci_HW3/data}"
+exec "$PY" "$REPO/src/ssc_cv_check_mcp.py" "$@"

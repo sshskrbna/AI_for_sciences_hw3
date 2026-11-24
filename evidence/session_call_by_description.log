@@ -1,0 +1,71 @@
+
+    __( O)>  ● new session · openai gpt://b1gi39jvrih75di87rqs/deepseek-v4-flash/latest
+   \____)    20261124_2 · /Users/alexandraskryabina/Desktop/YSDA/ai_ag/YSDA_AI_for_sci_HW3
+     L L     goose is ready
+Проверяю оба утверждения через сверочный инструмент. Для предложения 2 метод границ не назван — проверю оба варианта.
+
+
+  ────────────────────────────────────────
+  ▸ check_ssc_cv ssc-cv-check-mcp
+    region: ssc
+    boundary_method: self-BLAST
+    sample_set: all
+    n_records: 73
+    claimed_cv_percent: 0.185
+
+
+  ────────────────────────────────────────
+  ▸ check_ssc_cv ssc-cv-check-mcp
+    region: ssc
+    boundary_method: self-BLAST
+    sample_set: paired
+    n_records: 71
+    claimed_cv_percent: 0.186
+
+
+  ────────────────────────────────────────
+  ▸ check_ssc_cv ssc-cv-check-mcp
+    region: ssc
+    boundary_method: annotation
+    sample_set: paired
+    n_records: 71
+    claimed_cv_percent: 0.186
+
+## Проверка
+
+**Предложение 1 — верно.**
+- Заявлено: 0.185 %, все 73 пластома, self-BLAST.
+- Пересчёт по `data/region_stats.csv`, колонка `ssc_bp`, формула `100 × SD(ddof=1)/mean`, n = 73 → **0.18508 %** → 0.185 %.
+- Источник: `data/region_stats.csv` (пересчёт, `verification: пересчитано`).
+
+**Предложение 2 — число верно, но формулировка неполна.**
+- Заявлено: 0.186 %, 71 пластом с парными оценками, метод границ **не указан**.
+- Пересчёт по `data/region_stats.csv`, `ssc_bp`, n = 71 → **0.18646 %** → 0.186 %; дополнительно сверено с сохранённым результатом `data/article_review_checks.txt` (строка «self-BLAST, paired subset 71», `saved_cv_raw = 0.18646279`, `agrees: true`).
+- Источник: `data/region_stats.csv` + `data/article_review_checks.txt`.
+
+## Проблема
+
+Значение 0.186 % воспроизводится **только для self-BLAST**. Для той же выборки из 71 записи при границах по аннотации сохранённый результат даёт **5.259 %** (`data/article_review_checks.txt`, строка «annotation, paired subset 71»). То есть предложение 2 без указания метода границ читается как утверждение о «парной выборке вообще» — и тогда оно ложно для annotation-границ с расхождением 5.07 п.п.
+
+## Правка
+
+Предложение 2 стоит привести к тому же виду, что и первое:
+
+> "For the 71 plastomes with paired boundary estimates, the coefficient of variation of SSC length was 0.186% **with self-BLAST boundaries**."
+
+Тогда оба предложения сопоставлены корректно: разные выборки (73 vs 71), один и тот же метод границ (self-BLAST), и разница 0.185 → 0.186 объясняется только сменой выборки.
+
+  ─── AI4Science ───────────────────────────────────────────────
+    ИИ-ассистент исследователя
+    Инференс  →  Контекст  →  Верификация
+  ─────────────────────────────────────────────────────────────
+    Модель:    deepseek-v4-flash/latest (Yandex AI Studio)
+    Контекст:  1M токенов, сжатие истории при 99k
+    Режим:     smart_approve
+    Lean 4:    подключён (https://scilibai.ru/grag)
+    Бюджет:    1,185,686 / 10,000,000 токенов сегодня
+  ─────────────────────────────────────────────────────────────
+    Курс ШАД «ИИ-ассистенты для исследователя. AI4Science»
+    Модель:    /model <алиас> — qwen qwen235 deepseek gptoss junior
+    Команды:   /status  /mode <режим>  /plan <задача>  /compact  /help  /exit
+
