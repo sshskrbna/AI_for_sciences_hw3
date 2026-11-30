@@ -11,5 +11,5 @@ done
 REPO="$(cd "$(dirname "$SELF")/.." && pwd)"
 PY="$REPO/.venv/bin/python"
 [ -x "$PY" ] || PY="$(command -v python3 || command -v python)"
-export TARAX_DATA_DIR="${TARAX_DATA_DIR:-/Users/alexandraskryabina/Desktop/YSDA/ai_ag/YSDA_AI_for_sci_HW3/data}"
+export TARAX_DATA_DIR="${TARAX_DATA_DIR:-$PWD/data}"
 exec "$PY" "$REPO/src/ssc_cv_check_mcp.py" "$@"

@@ -1,6 +1,6 @@
 # ДЗ 3. Инструменты и масштаб — отчёт
 
-Репозиторий: локальный `YSDA_AI_for_sci_HW3/` (удалённый не создавался, `git push` не выполнялся),
+Репозиторий: [AI_for_sciences_hw3](https://github.com/sshskrbna/AI_for_sciences_hw3),
 метка `hw3`. Проект: проверка двух чисел статьи о пластомах Taraxacum — коэффициента вариации
 длины SSC для 73 и для 71 записи.
 
@@ -74,7 +74,7 @@ $ echo $?
 
 `[порождено]` — код `tool/ssc_cv_check_mcp.py` и файл запуска написаны моделью (AI4Science,
 deepseek-v4-flash) на основе образца `text_tools_mcp.py` из стартового набора.
-`[написано]` — постановка задачи сценария, ограничения и правки после прогона 1.
+`[порождено]` — AI4Science оформил задачу сценария и инструкции ролям.
 Чем проверено: `--selftest` (код 0, подмена ловится), ручной пересчёт CV в Python
 (`statistics.stdev`), сверка с сохранённой строкой `article_review_checks.txt`,
 `check_hw3.py` (код 0), реальный вызов из сеанса агента.
@@ -236,7 +236,8 @@ $ tmux capture-pane -p -t hw3 | tail -3
 Повтор с чистого состояния по метке `hw3`:
 
 ```bash
-git clone --branch hw3 . /tmp/hw3_clean && cd /tmp/hw3_clean
+git clone --branch hw3 https://github.com/sshskrbna/AI_for_sciences_hw3.git hw3_clean && cd hw3_clean
+export TARAX_DATA_DIR="$PWD/data"
 python3 tool/ssc_cv_check_mcp.py --selftest          # код 0
 python3 check_hw3.py                                 # код 0
 # повторный прогон сценария с нуля:
@@ -291,7 +292,7 @@ $ python3 check_hw3.py
 | `tool/ssc_cv_check_mcp.py` | `[порождено]` | AI4Science, deepseek-v4-flash | `--selftest` (код 0, подмена ловится), ручной пересчёт CV, сверка с `article_review_checks.txt` |
 | `tool/ssc-cv-check-mcp` | `[порождено]` | AI4Science, deepseek-v4-flash | рукопожатие MCP, `tools/list`, реальный вызов из сеанса |
 | `scenario/run_scenario.sh` | `[порождено]` | AI4Science, deepseek-v4-flash (на основе стартера) | `bash -n`, два прогона в tmux, отброшенный прогон 1 |
-| `scenario/roles/*.md`, `scenario/task.md` | `[написано]` | — | прогон 2: критик принял черновик, проверив оба числа командой |
+| `scenario/roles/*.md`, `scenario/task.md` | `[порождено]` | AI4Science | прогон 2: критик принял черновик, проверив оба числа командой |
 | `data/*` | `[источник]` | проект `YSDA_AI_for_sci_HW2` | `data/SHA256SUMS`, `data/PROVENANCE.md` |
 | `check_hw3.py` | `[источник]` | стартовый набор курса | sha256 совпадает с файлом из `hw3_tools_scale.zip`, файл не изменялся |
 | `REPORT.md` | `[порождено]` | AI4Science, deepseek-v4-flash | сверка каждого числа с `data/` и с логами прогонов |
