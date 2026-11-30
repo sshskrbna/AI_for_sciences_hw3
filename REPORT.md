@@ -287,12 +287,15 @@ $ python3 check_hw3.py
 
 ## 7. Использование ИИ-ассистентов
 
-| Фрагмент | Пометка | Инструмент или модель | Чем проверено |
+| Фрагмент | Пометка | Автор или источник | Чем проверено |
 |---|---|---|---|
-| `tool/ssc_cv_check_mcp.py` | `[порождено]` | AI4Science, deepseek-v4-flash | `--selftest` (код 0, подмена ловится), ручной пересчёт CV, сверка с `article_review_checks.txt` |
-| `tool/ssc-cv-check-mcp` | `[порождено]` | AI4Science, deepseek-v4-flash | рукопожатие MCP, `tools/list`, реальный вызов из сеанса |
-| `scenario/run_scenario.sh` | `[порождено]` | AI4Science, deepseek-v4-flash (на основе стартера) | `bash -n`, два прогона в tmux, отброшенный прогон 1 |
-| `scenario/roles/*.md`, `scenario/task.md` | `[порождено]` | AI4Science | прогон 2: критик принял черновик, проверив оба числа командой |
+| Предложение сравнить длины областей LSC, SSC и обеих копий IR у пластомов *Taraxacum* | `[написано]` | Alexandra Skryabina | Идея сформулирована автором в переписке и приведена здесь в пересказе. Из этого сравнения для ДЗ 3 выбраны два утверждения об изменчивости длины SSC. |
+| `tool/ssc_cv_check_mcp.py` | `[порождено]` | AI4Science, `deepseek-v4-flash/latest` | `--selftest` (код 0, подмена ловится), ручной пересчёт CV, сверка с `article_review_checks.txt` |
+| `tool/ssc-cv-check-mcp` | `[порождено]` | AI4Science, `deepseek-v4-flash/latest` | рукопожатие MCP, `tools/list`, реальный вызов из сеанса |
+| `scenario/run_scenario.sh` | `[порождено]` | AI4Science, `deepseek-v4-flash/latest` (на основе стартера) | `bash -n`, два прогона в tmux, отброшенный прогон 1 |
+| `scenario/roles/*.md`, `scenario/task.md` | `[порождено]` | AI4Science, `deepseek-v4-flash/latest` | прогон 2: критик принял черновик, проверив оба числа командой |
+| `bus/draft_1.md` | `[порождено]` | AI4Science, `deepseek-v4-flash/latest`, роль генератора | Черновик зарегистрирован в `bus/INDEX.md`; ход работы сохранён в `scenario/run_generator_1.log`. |
+| `bus/review_1.md` | `[порождено]` | AI4Science, `deepseek-v4-flash/latest`, роль критика | Команды сверки и вердикт зафиксированы в рецензии и `scenario/run_critic_1.log`. |
 | `data/*` | `[источник]` | проект `YSDA_AI_for_sci_HW2` | `data/SHA256SUMS`, `data/PROVENANCE.md` |
 | `check_hw3.py` | `[источник]` | стартовый набор курса | sha256 совпадает с файлом из `hw3_tools_scale.zip`, файл не изменялся |
-| `REPORT.md` | `[порождено]` | AI4Science, deepseek-v4-flash | сверка каждого числа с `data/` и с логами прогонов |
+| Первоначальный текст `REPORT.md` | `[порождено]` | AI4Science, `deepseek-v4-flash/latest` | сверка каждого числа с `data/` и с логами прогонов |
